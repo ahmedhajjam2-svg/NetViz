@@ -9,8 +9,17 @@ if not exist "env\Scripts\python.exe" (
         pause
         exit /b 1
     )
+)
+
+"env\Scripts\python.exe" -c "import PyQt6" 2>nul
+if errorlevel 1 (
     echo Installing dependencies...
     "env\Scripts\pip.exe" install -r requirements.txt
+    if errorlevel 1 (
+        echo Failed to install dependencies.
+        pause
+        exit /b 1
+    )
 )
 
 echo Starting NetViz...
